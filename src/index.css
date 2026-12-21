@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-subtitle: var(--subtitle);
+  --color-value: var(--value);
+  --color-label: var(--label);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #202124;
+  --card: #ffffff;
+  --card-foreground: #202124;
+  --popover: #ffffff;
+  --popover-foreground: #202124;
+  --primary: #00a99d;
+  --primary-foreground: #202124;
+  --secondary: #003b46;
+  --secondary-foreground: #ffffff;
+  --muted: #f1f1f1;
+  --muted-foreground: #737373;
+  --accent: #f1f1f1;
+  --accent-foreground: #202124;
+  --subtitle: #555555;
+  --value: #171717;
+  --label: #333333;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #00a99d;
+  --success-foreground: #202124;
+  --warning: #ffc43d;
+  --warning-foreground: #202124;
+  --highlight-start: #ffc43d;
+  --highlight-end: #f39200;
+  --highlight-foreground: #202124;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #007272;
+  --chart-1: #00a99d;
+  --chart-2: #007272;
+  --chart-3: #003b46;
+  --chart-4: #66cbc4;
+  --chart-5: #b3e5e2;
+  --sidebar: #003b46;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #00a99d;
+  --sidebar-primary-foreground: #202124;
+  --sidebar-accent: #ffffff1a;
+  --sidebar-border: #ffffff1f;
+}
+
+.dark {
+  --background: #171717;
+  --foreground: #f1f1f1;
+  --card: #202124;
+  --card-foreground: #f1f1f1;
+  --popover: #202124;
+  --popover-foreground: #f1f1f1;
+  --primary: #00a99d;
+  --primary-foreground: #202124;
+  --secondary: #f1f1f1;
+  --secondary-foreground: #003b46;
+  --muted: #2a2b2e;
+  --muted-foreground: #a3a3a3;
+  --accent: #2a2b2e;
+  --accent-foreground: #f1f1f1;
+  --subtitle: #d4d4d4;
+  --value: #ffffff;
+  --label: #e5e5e5;
+  --destructive: #f87171;
+  --destructive-foreground: #202124;
+  --success: #00a99d;
+  --success-foreground: #202124;
+  --warning: #ffc43d;
+  --warning-foreground: #202124;
+  --highlight-start: #ffc43d;
+  --highlight-end: #f39200;
+  --highlight-foreground: #202124;
+  --border: #ffffff1a;
+  --input: #ffffff26;
+  --ring: #00a99d;
+  --chart-1: #00a99d;
+  --chart-2: #66cbc4;
+  --chart-3: #b3e5e2;
+  --chart-4: #007272;
+  --chart-5: #003b46;
+  --sidebar: #003b46;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #00a99d;
+  --sidebar-primary-foreground: #202124;
+  --sidebar-accent: #ffffff1a;
+  --sidebar-border: #ffffff1f;
+}
+
+@utility bg-navigation-gradient {
+  background-image: linear-gradient(
+    to bottom,
+    var(--sidebar),
+    color-mix(in srgb, var(--sidebar) 80%, var(--sidebar-primary))
+  );
+}
+
+@utility bg-highlight-gradient {
+  background-image: linear-gradient(
+    to right,
+    var(--highlight-start),
+    var(--highlight-end)
+  );
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+}
