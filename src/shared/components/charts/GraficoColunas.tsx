@@ -30,7 +30,7 @@ export function GraficoColunas({ itens, descricao }: GraficoColunasProps) {
           </span>
           <span className="flex w-full flex-1 items-end" aria-hidden="true">
             <span
-              className="block w-full rounded-t-sm bg-linear-to-t from-chart-2 to-chart-1"
+              className="block w-full rounded-t-sm bg-chart-1 bg-linear-to-t from-chart-2 to-chart-1"
               style={{
                 height: item.valor > 0 ? `max(2px, ${(item.valor / maiorValor) * 100}%)` : "0",
               }}

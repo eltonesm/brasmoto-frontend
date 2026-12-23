@@ -27,7 +27,7 @@ export function GraficoBarrasHorizontais({ itens, descricao }: GraficoBarrasHori
           </span>
           <span className="h-6 overflow-hidden rounded-sm bg-muted" aria-hidden="true">
             <span
-              className="block h-full rounded-sm bg-linear-to-r from-chart-2 to-chart-1"
+              className="block h-full rounded-sm bg-chart-1 bg-linear-to-r from-chart-2 to-chart-1"
               style={{ width: `${(item.valor / maiorValor) * 100}%` }}
             />
           </span>
