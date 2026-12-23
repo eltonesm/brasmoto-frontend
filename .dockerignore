@@ -10,5 +10,6 @@ dist-ssr/
 .env
 .env.*
 Dockerfile
+compose*.yml
 .dockerignore
 README.md

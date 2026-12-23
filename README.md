@@ -61,11 +61,47 @@ O Nginx (`nginx/default.conf.template`):
 - bloqueia `/api/actuator` para acesso externo;
 - aplica cache longo em `/assets` e `no-cache` em `index.html`.
 
-O frontend é executado pelo `compose.yml` do repositório `brasmoto-backend`, que referencia este projeto por `../brasmoto-frontend`. Os dois repositórios precisam estar lado a lado.
+O frontend tem o seu próprio `compose.yml` e alcança o backend (`backend:8080`) pela rede Docker externa `brasmoto-network`, compartilhada com o `brasmoto-backend` e o `brasmoto-bots`. Os três repositórios ficam lado a lado em `C:\Projetos de Sistemas`.
 
-```bash
-# na pasta brasmoto-backend
+### Comandos prontos (PowerShell)
+
+Subir o ambiente completo:
+
+```powershell
+# 1. Rede compartilhada (uma vez por máquina; "already exists" pode ser ignorado)
+docker network create brasmoto-network
+
+# 2. Backend + PostgreSQL
+cd "C:\Projetos de Sistemas\brasmoto-backend"
 docker compose up -d --build
+
+# 3. Bot com navegador visível
+cd "C:\Projetos de Sistemas\brasmoto-bots"
+docker compose -f compose.yml -f compose.dev.yml up -d --build
+
+# 4. Frontend
+cd "C:\Projetos de Sistemas\brasmoto-frontend"
+docker compose up -d --build
+```
+
+Para subir só o frontend (com o backend já em execução), execute os passos 1 e 4.
+
+Acompanhar e parar o frontend:
+
+```powershell
+cd "C:\Projetos de Sistemas\brasmoto-frontend"
+docker compose ps
+docker compose logs -f frontend
+docker compose down
+```
+
+Somente na primeira vez depois da separação dos composes: os containers antigos `brasmoto-bots` e
+`brasmoto-frontend` foram criados pelo compose do backend e impedem os novos de subir (mesmo nome). Remova-os uma vez,
+sem tocar em volumes:
+```powershell
+docker network create brasmoto-network
+cd "C:\Projetos de Sistemas\brasmoto-backend"
+docker compose up -d --build --remove-orphans
 ```
 
 A aplicação fica em `http://localhost:3000` (porta alterável por `FRONTEND_PORT`).

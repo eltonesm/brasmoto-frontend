@@ -3,6 +3,7 @@ import { FiltrosPainelMomentoMagico } from "../components/FiltrosPainelMomentoMa
 import { GraficoChassisPorMes } from "../components/GraficoChassisPorMes";
 import { GraficoProcessamentoPorLoja } from "../components/GraficoProcessamentoPorLoja";
 import { IndicadoresPrincipais } from "../components/IndicadoresPrincipais";
+import { LinkRelatorioPowerBi } from "../components/LinkRelatorioPowerBi";
 import { TabelaFalhas } from "../components/TabelaFalhas";
 import { useFiltrosMomentoMagico } from "../hooks/useFiltrosMomentoMagico";
 
@@ -12,6 +13,8 @@ export function MomentoMagicoPage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
+      <LinkRelatorioPowerBi />
+
       <FiltrosPainelMomentoMagico filtrosAplicados={filtrosAplicados} aoAplicar={aplicarFiltros} />
 
       <IndicadoresPrincipais filtros={filtrosAplicados} />
