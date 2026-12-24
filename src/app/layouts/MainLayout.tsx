@@ -5,6 +5,7 @@ import { Outlet, matchPath, useLocation } from "react-router";
 import { Header } from "@/app/layouts/components/Header";
 import { ModuleErrorBoundary } from "@/app/layouts/components/ModuleErrorBoundary";
 import { Sidebar } from "@/app/layouts/components/Sidebar";
+import { ProvedorAcoesDoCabecalho } from "@/shared/components/layout/AcoesDoCabecalho";
 import { appModules } from "@/app/routes/modules";
 import { PageLoader } from "@/shared/components/common/PageLoader";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
@@ -21,6 +22,7 @@ export function MainLayout() {
   >(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const [destinoAcoes, setDestinoAcoes] = useState<HTMLDivElement | null>(null);
 
   const collapsed = !isMobile && (collapsedPreference ?? isTablet);
   const drawerVisible = isMobile && drawerOpen;
@@ -50,7 +52,7 @@ export function MainLayout() {
   }, [drawerVisible, closeDrawer]);
 
   return (
-    <div className="flex min-h-dvh overflow-x-clip bg-muted text-foreground">
+    <div className="flex h-dvh overflow-hidden bg-muted text-foreground">
       <Sidebar
         id={SIDEBAR_ID}
         collapsed={collapsed}
@@ -72,22 +74,35 @@ export function MainLayout() {
         />
       )}
 
-      <div inert={drawerVisible} className="flex min-w-0 flex-1 flex-col">
-        <Header
-          title={currentModule?.label ?? "Central de monitoramento"}
-          subtitle={currentModule?.subtitle}
-          sidebarId={SIDEBAR_ID}
-          showMenuButton={isMobile}
-          menuOpen={drawerVisible}
-          menuButtonRef={menuButtonRef}
-          onOpenMenu={() => setDrawerOpen(true)}
-        />
+      <div
+        inert={drawerVisible}
+        className={cn(
+          "h-dvh min-w-0 flex-1 overflow-y-auto transition-[padding] duration-300 ease-in-out motion-reduce:transition-none",
+          !isMobile && (collapsed ? "pl-20" : "pl-64"),
+        )}
+      >
+        <div className="sticky top-0 z-20 bg-muted">
+          <div className="mx-auto w-full max-w-screen-2xl px-4 pt-4 pb-4 sm:px-5">
+            <Header
+              title={currentModule?.label ?? "Central de monitoramento"}
+              subtitle={currentModule?.subtitle}
+              sidebarId={SIDEBAR_ID}
+              showMenuButton={isMobile}
+              menuOpen={drawerVisible}
+              menuButtonRef={menuButtonRef}
+              acoesRef={setDestinoAcoes}
+              onOpenMenu={() => setDrawerOpen(true)}
+            />
+          </div>
+        </div>
 
-        <main className="flex-1">
-          <div className="mx-auto w-full max-w-screen-2xl p-4 sm:p-6">
+        <main>
+          <div className="mx-auto w-full max-w-screen-2xl px-4 pb-4 sm:px-5 sm:pb-5">
             <ModuleErrorBoundary key={currentModule?.path ?? "app"}>
               <Suspense fallback={<PageLoader />}>
-                <Outlet />
+                <ProvedorAcoesDoCabecalho destino={destinoAcoes}>
+                  <Outlet />
+                </ProvedorAcoesDoCabecalho>
               </Suspense>
             </ModuleErrorBoundary>
           </div>

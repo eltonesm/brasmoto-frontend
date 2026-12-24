@@ -1,3 +1,5 @@
+import { AcoesDoCabecalho } from "@/shared/components/layout/AcoesDoCabecalho";
+
 import { CardSituacaoBot } from "../components/CardSituacaoBot";
 import { FiltrosPainelMomentoMagico } from "../components/FiltrosPainelMomentoMagico";
 import { GraficoChassisPorMes } from "../components/GraficoChassisPorMes";
@@ -11,12 +13,14 @@ export function MomentoMagicoPage() {
   const chaveFiltros = `${filtrosAplicados.loja ?? ""}-${filtrosAplicados.ano}-${filtrosAplicados.mes ?? ""}`;
 
   return (
-    <div className="flex min-w-0 flex-col gap-6">
-      <FiltrosPainelMomentoMagico filtrosAplicados={filtrosAplicados} aoAplicar={aplicarFiltros} />
+    <div className="flex min-w-0 flex-col gap-4">
+      <AcoesDoCabecalho>
+        <FiltrosPainelMomentoMagico filtrosAplicados={filtrosAplicados} aoAplicar={aplicarFiltros} />
+      </AcoesDoCabecalho>
 
       <IndicadoresPrincipais filtros={filtrosAplicados} />
 
-      <div className="grid min-w-0 gap-6 lg:grid-cols-2 xl:grid-cols-3">
+      <div className="grid min-w-0 gap-4 lg:grid-cols-2 xl:grid-cols-3">
         <GraficoProcessamentoPorLoja filtros={filtrosAplicados} />
         <GraficoChassisPorMes filtros={filtrosAplicados} />
         <CardSituacaoBot className="lg:col-span-2 xl:col-span-1" />

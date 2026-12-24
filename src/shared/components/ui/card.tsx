@@ -7,7 +7,7 @@ function Card({ className, ...props }: ComponentProps<"div">) {
     <div
       data-slot="card"
       className={cn(
-        "rounded-lg border bg-card text-card-foreground shadow-sm",
+        "rounded-xl border bg-card text-card-foreground shadow-sm",
         className,
       )}
       {...props}
@@ -19,7 +19,7 @@ function CardHeader({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="card-header"
-      className={cn("rounded-t-lg border-b bg-muted px-5 py-3", className)}
+      className={cn("rounded-t-xl px-5 pt-4", className)}
       {...props}
     />
   );
@@ -27,7 +27,7 @@ function CardHeader({ className, ...props }: ComponentProps<"div">) {
 
 function CardContent({ className, ...props }: ComponentProps<"div">) {
   return (
-    <div data-slot="card-content" className={cn("p-5", className)} {...props} />
+    <div data-slot="card-content" className={cn("p-5", "[[data-slot=card-header]+&]:pt-4", className)} {...props} />
   );
 }
 

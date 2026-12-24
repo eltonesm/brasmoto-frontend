@@ -8,6 +8,7 @@ interface HeaderProps {
   showMenuButton: boolean;
   menuOpen: boolean;
   menuButtonRef: Ref<HTMLButtonElement>;
+  acoesRef: Ref<HTMLDivElement>;
   onOpenMenu: () => void;
 }
 
@@ -18,10 +19,11 @@ export function Header({
   showMenuButton,
   menuOpen,
   menuButtonRef,
+  acoesRef,
   onOpenMenu,
 }: HeaderProps) {
   return (
-    <header className="bg-highlight-gradient flex items-center gap-3 px-4 py-4 text-highlight-foreground sm:px-6">
+    <header className="bg-highlight-gradient flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl px-4 py-4 text-highlight-foreground shadow-sm sm:px-6">
       {showMenuButton && (
         <button
           ref={menuButtonRef}
@@ -36,7 +38,7 @@ export function Header({
         </button>
       )}
 
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1">
         <p className="text-xs font-semibold tracking-wide uppercase">
           Brasmoto
         </p>
@@ -45,6 +47,8 @@ export function Header({
         </h1>
         {subtitle && <p className="text-sm">{subtitle}</p>}
       </div>
+
+      <div ref={acoesRef} className="w-full empty:hidden xl:w-auto" />
     </header>
   );
 }

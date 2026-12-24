@@ -1,4 +1,4 @@
-import { CarFront, CircleCheck, CircleX, Clock } from "lucide-react";
+import { CarFront, CircleCheck, Clock, TriangleAlert } from "lucide-react";
 
 import { EstadoConsulta } from "@/shared/components/common/EstadoConsulta";
 import { StatCard } from "@/shared/components/dashboard/StatCard";
@@ -59,7 +59,7 @@ export function IndicadoresPrincipais({ filtros }: IndicadoresPrincipaisProps) {
             title="Com Erro"
             value={indicadores.comErro}
             description="Erro registrado pelo bot"
-            icon={CircleX}
+            icon={TriangleAlert}
             variant="error"
           />
         </div>

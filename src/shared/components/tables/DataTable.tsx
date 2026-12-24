@@ -91,14 +91,14 @@ export function DataTable<T>({
       <table className="w-full border-collapse text-sm">
         <caption className="sr-only">{caption}</caption>
 
-        <thead className="bg-muted">
+        <thead className="bg-primary/15">
           <tr>
             {columns.map((column) => (
               <th
                 key={column.id}
                 scope="col"
                 className={cn(
-                  "px-4 py-3 text-xs font-semibold tracking-wide whitespace-nowrap text-subtitle uppercase",
+                  "px-4 py-3 text-xs font-bold tracking-wide whitespace-nowrap text-secondary uppercase",
                   columnClasses(column),
                 )}
               >

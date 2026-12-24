@@ -1,5 +1,5 @@
-import type { FormEvent, ReactNode } from "react";
-import { Eraser, Search } from "lucide-react";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { Eraser, RefreshCw, Search, SlidersHorizontal } from "lucide-react";
 
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
@@ -13,6 +13,7 @@ interface FilterBarProps {
   clearLabel?: string;
   disabled?: boolean;
   label?: string;
+  variante?: "cartao" | "cabecalho";
   className?: string;
 }
 
@@ -24,11 +25,29 @@ export function FilterBar({
   clearLabel = "Limpar",
   disabled = false,
   label = "Filtros",
+  variante = "cartao",
   className,
 }: FilterBarProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     onApply?.();
+  }
+
+  if (variante === "cabecalho") {
+    return (
+      <FilterBarCabecalho
+        onApply={onApply}
+        onClear={onClear}
+        applyLabel={applyLabel}
+        clearLabel={clearLabel}
+        disabled={disabled}
+        label={label}
+        className={className}
+        onSubmit={handleSubmit}
+      >
+        {children}
+      </FilterBarCabecalho>
+    );
   }
 
   return (
@@ -69,6 +88,81 @@ export function FilterBar({
         )}
       </form>
     </Card>
+  );
+}
+
+interface FilterBarCabecalhoProps extends Omit<FilterBarProps, "variante"> {
+  applyLabel: string;
+  clearLabel: string;
+  label: string;
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+}
+
+function FilterBarCabecalho({
+  children,
+  onApply,
+  onClear,
+  applyLabel,
+  clearLabel,
+  disabled,
+  label,
+  className,
+  onSubmit,
+}: FilterBarCabecalhoProps) {
+  const [aberto, setAberto] = useState(false);
+  const formularioId = useId();
+
+  return (
+    <div className={cn("w-full", className)}>
+      <Button
+        type="button"
+        variant="secondary"
+        onClick={() => setAberto(!aberto)}
+        aria-expanded={aberto}
+        aria-controls={formularioId}
+        className="w-full md:hidden"
+      >
+        <SlidersHorizontal aria-hidden="true" />
+        {aberto ? "Ocultar filtros" : "Filtros"}
+      </Button>
+
+      <form
+        id={formularioId}
+        role="search"
+        aria-label={label}
+        onSubmit={onSubmit}
+        className={cn(
+          "mt-3 grid items-end gap-3 sm:grid-cols-3 md:mt-0 md:flex md:flex-wrap md:justify-end",
+          "[&_label]:text-xs [&_label]:font-semibold [&_label]:text-highlight-foreground",
+          aberto ? "grid" : "hidden",
+        )}
+      >
+        <div className="contents md:flex md:flex-wrap md:items-end md:gap-3 md:[&>*]:w-40">{children}</div>
+
+        {(onApply || onClear) && (
+          <div className="flex gap-2 sm:col-span-3 md:col-span-1">
+            {onClear && (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={onClear}
+                disabled={disabled}
+                className="h-10 flex-1 px-5 font-semibold md:flex-none"
+              >
+                <RefreshCw aria-hidden="true" />
+                {clearLabel}
+              </Button>
+            )}
+            {onApply && (
+              <Button type="submit" variant="secondary" disabled={disabled} className="h-10 flex-1 px-5 font-semibold md:flex-none">
+                <Search aria-hidden="true" />
+                {applyLabel}
+              </Button>
+            )}
+          </div>
+        )}
+      </form>
+    </div>
   );
 }
 

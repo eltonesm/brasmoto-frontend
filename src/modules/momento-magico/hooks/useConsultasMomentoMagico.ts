@@ -1,4 +1,5 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { intervaloAtualizacaoSituacaoBot, tamanhoPaginaFalhas } from "../config";
 import {
@@ -8,7 +9,7 @@ import {
   buscarIndicadoresPorMes,
   buscarSituacaoBot,
 } from "../services/momentoMagicoService";
-import type { FiltrosMomentoMagico } from "../types/momento-magico";
+import type { FiltrosMomentoMagico, SituacaoBotMomentoMagico } from "../types/momento-magico";
 import { chavesMomentoMagico } from "./chavesMomentoMagico";
 
 export function useIndicadoresMomentoMagico(filtros: FiltrosMomentoMagico) {
@@ -41,9 +42,38 @@ export function useFalhasMomentoMagico(filtros: FiltrosMomentoMagico, pagina: nu
 }
 
 export function useSituacaoBotMomentoMagico() {
-  return useQuery({
+  const queryClient = useQueryClient();
+  const consulta = useQuery({
     queryKey: chavesMomentoMagico.situacaoBot,
     queryFn: ({ signal }) => buscarSituacaoBot(signal),
     refetchInterval: intervaloAtualizacaoSituacaoBot,
+    refetchIntervalInBackground: true,
   });
+  const marcaUltimaExecucao = marcarUltimaExecucao(consulta.data);
+  const marcaAnterior = useRef<string | null | undefined>(undefined);
+
+  useEffect(() => {
+    if (marcaUltimaExecucao === undefined || marcaAnterior.current === marcaUltimaExecucao) {
+      return;
+    }
+    const jaCarregado = marcaAnterior.current !== undefined;
+    marcaAnterior.current = marcaUltimaExecucao;
+    if (!jaCarregado) {
+      return;
+    }
+    void queryClient.invalidateQueries({
+      queryKey: chavesMomentoMagico.todas,
+      predicate: (query) => query.queryKey[1] !== chavesMomentoMagico.situacaoBot[1],
+    });
+  }, [marcaUltimaExecucao, queryClient]);
+
+  return consulta;
+}
+
+function marcarUltimaExecucao(situacao: SituacaoBotMomentoMagico | undefined): string | null | undefined {
+  if (situacao === undefined) {
+    return undefined;
+  }
+  const execucao = situacao.ultimaExecucao;
+  return execucao ? `${execucao.id}-${execucao.status}-${execucao.dataFinalizacao ?? ""}` : null;
 }

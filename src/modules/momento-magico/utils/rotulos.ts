@@ -3,6 +3,7 @@ import { nomeDoMes } from "@/shared/utils/formatadores";
 
 import type {
   FiltrosMomentoMagico,
+  SituacaoBotMomentoMagico,
   SituacaoOperacionalBot,
   StatusExecucaoBot,
 } from "../types/momento-magico";
@@ -24,8 +25,28 @@ export const apresentacaoSituacaoBot: Record<
   NAO_CONFIGURADO: { rotulo: "Não configurado", variante: "warning" },
   INDETERMINADA: { rotulo: "Situação indeterminada", variante: "neutral" },
   DISPONIVEL: { rotulo: "Disponível", variante: "success" },
-  OCUPADO: { rotulo: "Processando", variante: "info" },
+  OCUPADO: { rotulo: "Processando", variante: "success" },
   INDISPONIVEL: { rotulo: "Indisponível", variante: "error" },
+};
+
+export function situacaoExibidaDoBot({ situacao, execucaoAtiva }: SituacaoBotMomentoMagico): SituacaoOperacionalBot {
+  return execucaoAtiva ? "OCUPADO" : situacao;
+}
+
+export const tituloSituacaoBot: Record<SituacaoOperacionalBot, string> = {
+  NAO_CONFIGURADO: "Bot não configurado",
+  INDETERMINADA: "Situação do bot indeterminada",
+  DISPONIVEL: "Pronto para trabalhar",
+  OCUPADO: "Bot trabalhando",
+  INDISPONIVEL: "Bot indisponível",
+};
+
+export const descricaoSituacaoBot: Record<SituacaoOperacionalBot, string> = {
+  NAO_CONFIGURADO: "O bot ainda não foi configurado. Fale com o responsável pelo sistema.",
+  INDETERMINADA: "Não conseguimos confirmar a situação do bot agora. Tente novamente em instantes.",
+  DISPONIVEL: "Tudo certo! O bot está pronto para começar o próximo lote de chassis.",
+  OCUPADO: "O bot está realizando os treinamentos do lote atual. Os resultados aparecem aqui assim que ele terminar.",
+  INDISPONIVEL: "O bot está fora do ar no momento. Assim que ele voltar, os lotes seguem normalmente.",
 };
 
 export const apresentacaoStatusExecucao: Record<

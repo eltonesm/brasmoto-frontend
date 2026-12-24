@@ -38,6 +38,7 @@ export function FiltrosPainelMomentoMagico({
     <FilterBar
       label="Filtros do Momento Mágico"
       applyLabel="Aplicar filtro"
+      variante="cabecalho"
       onApply={() => aoAplicar(selecao)}
       onClear={limpar}
     >

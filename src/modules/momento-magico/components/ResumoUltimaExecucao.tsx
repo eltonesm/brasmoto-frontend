@@ -1,3 +1,5 @@
+import { ChevronDown } from "lucide-react";
+
 import { StatusBadge } from "@/shared/components/common/StatusBadge";
 import { formatarDataHora, formatarNumero } from "@/shared/utils/formatadores";
 
@@ -29,25 +31,60 @@ export function ResumoUltimaExecucao({ execucao }: ResumoUltimaExecucaoProps) {
           )}
 
           {execucao.quantidadeProcessada !== null && (
-            <p className="text-foreground">
-              {formatarNumero(execucao.quantidadeProcessada)} processados ·{" "}
-              {formatarNumero(execucao.quantidadeConcluida ?? 0)} concluídos ·{" "}
-              {formatarNumero(execucao.quantidadeErro ?? 0)} com erro
-            </p>
+            <dl className="grid grid-cols-3 divide-x rounded-md border bg-card text-center">
+              <ContagemExecucao rotulo="Processados" valor={execucao.quantidadeProcessada} />
+              <ContagemExecucao rotulo="Concluídos" valor={execucao.quantidadeConcluida ?? 0} />
+              <ContagemExecucao rotulo="Com erro" valor={execucao.quantidadeErro ?? 0} />
+            </dl>
           )}
 
-          {execucao.mensagemResultado && (
-            <p className="break-words text-subtitle">{execucao.mensagemResultado}</p>
-          )}
+          {(execucao.mensagemResultado || execucao.falhas.length > 0) && (
+            <details className="group rounded-md border bg-card px-3 py-2">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-medium text-subtitle [&::-webkit-details-marker]:hidden">
+                <span>
+                  Detalhes técnicos
+                  {execucao.falhas.length > 0 &&
+                    ` · ${formatarNumero(execucao.falhas.length)} ${
+                      execucao.falhas.length === 1 ? "falha de comunicação" : "falhas de comunicação"
+                    }`}
+                </span>
+                <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
 
-          {execucao.falhas.length > 0 && (
-            <p className="text-subtitle">
-              {formatarNumero(execucao.falhas.length)}{" "}
-              {execucao.falhas.length === 1 ? "falha de comunicação" : "falhas de comunicação"} nesta execução
-            </p>
+              <div className="mt-2 space-y-2 text-xs">
+                {execucao.mensagemResultado && (
+                  <p className="break-words text-subtitle">{execucao.mensagemResultado}</p>
+                )}
+
+                {execucao.falhas.length > 0 && (
+                  <ul className="space-y-1">
+                    {execucao.falhas.map((falha) => (
+                      <li key={`${falha.numeroTentativa}-${falha.dataOcorrencia}`} className="break-words text-subtitle">
+                        Tentativa {formatarNumero(falha.numeroTentativa)} · {formatarDataHora(falha.dataOcorrencia)} ·{" "}
+                        {falha.mensagem}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </details>
           )}
         </>
       )}
+    </div>
+  );
+}
+
+interface ContagemExecucaoProps {
+  rotulo: string;
+  valor: number;
+}
+
+function ContagemExecucao({ rotulo, valor }: ContagemExecucaoProps) {
+  return (
+    <div className="min-w-0 px-2 py-1.5">
+      <dt className="text-xs text-subtitle">{rotulo}</dt>
+      <dd className="font-semibold text-value">{formatarNumero(valor)}</dd>
     </div>
   );
 }

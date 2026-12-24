@@ -9,7 +9,13 @@ import { formatarDuracao, formatarNumero } from "@/shared/utils/formatadores";
 import { cn } from "@/shared/utils/utils";
 
 import { useSituacaoBotMomentoMagico } from "../hooks/useConsultasMomentoMagico";
-import { apresentacaoSituacaoBot } from "../utils/rotulos";
+import {
+  apresentacaoSituacaoBot,
+  descricaoSituacaoBot,
+  situacaoExibidaDoBot,
+  tituloSituacaoBot,
+} from "../utils/rotulos";
+import { MascoteBot } from "./MascoteBot";
 import { ResumoUltimaExecucao } from "./ResumoUltimaExecucao";
 
 interface CardSituacaoBotProps {
@@ -20,8 +26,9 @@ export function CardSituacaoBot({ className }: CardSituacaoBotProps) {
   const consulta = useSituacaoBotMomentoMagico();
   const situacao = consulta.data;
   const tituloId = useId();
-  const apresentacao = situacao
-    ? (apresentacaoSituacaoBot[situacao.situacao] ?? { rotulo: situacao.situacao, variante: "neutral" as const })
+  const situacaoExibida = situacao ? situacaoExibidaDoBot(situacao) : null;
+  const apresentacao = situacaoExibida
+    ? (apresentacaoSituacaoBot[situacaoExibida] ?? { rotulo: situacaoExibida, variante: "neutral" as const })
     : null;
 
   return (
@@ -41,11 +48,18 @@ export function CardSituacaoBot({ className }: CardSituacaoBotProps) {
           rotuloCarregamento="Carregando situação do bot..."
           tituloErro="Não foi possível carregar a situação do bot"
         >
-          {situacao && apresentacao && (
+          {situacao && situacaoExibida && apresentacao && (
             <div className="space-y-4">
-              <div className="space-y-2">
-                <StatusBadge variant={apresentacao.variante}>{apresentacao.rotulo}</StatusBadge>
-                <p className="text-sm text-subtitle">{situacao.motivoSituacao}</p>
+              <div
+                className="flex flex-col items-center gap-3 rounded-md border bg-muted/40 p-3 text-center sm:flex-row sm:text-left"
+                aria-live="polite"
+              >
+                <MascoteBot situacao={situacaoExibida} />
+                <div className="min-w-0 space-y-2">
+                  <StatusBadge variant={apresentacao.variante}>{apresentacao.rotulo}</StatusBadge>
+                  <p className="text-base font-semibold text-value">{tituloSituacaoBot[situacaoExibida]}</p>
+                  <p className="text-sm text-subtitle">{descricaoSituacaoBot[situacaoExibida]}</p>
+                </div>
               </div>
 
               <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
