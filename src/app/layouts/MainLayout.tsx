@@ -15,6 +15,9 @@ import { cn } from "@/shared/utils/utils";
 
 const SIDEBAR_ID = "app-sidebar";
 
+/** O cabeçalho e o conteúdo reservam o mesmo espaço da rolagem, para terminarem alinhados. */
+const reservaDaRolagem = "md:pr-1.5 md:[scrollbar-gutter:stable] md:[scrollbar-width:thin]";
+
 export function MainLayout() {
   const { pathname } = useLocation();
   const isMobile = useMediaQuery("(max-width: 767px)");
@@ -54,8 +57,8 @@ export function MainLayout() {
   }, [drawerVisible, closeDrawer]);
 
   return (
-    <div className="flex h-dvh flex-col gap-4 overflow-hidden bg-muted p-4 text-foreground">
-      <div inert={drawerVisible} className="flex gap-4">
+    <div className="flex h-dvh flex-col gap-4 overflow-hidden bg-muted p-4 text-foreground md:pr-0">
+      <div inert={drawerVisible} className={cn("flex shrink-0 gap-4 md:overflow-hidden", reservaDaRolagem)}>
         {!isMobile && (
           <Marca
             compacta={collapsed}
@@ -101,7 +104,7 @@ export function MainLayout() {
           />
         )}
 
-        <main inert={drawerVisible} className="min-w-0 flex-1 overflow-y-auto">
+        <main inert={drawerVisible} className={cn("min-w-0 flex-1 overflow-y-auto", reservaDaRolagem)}>
           <ModuleErrorBoundary key={currentModule?.path ?? "app"}>
             <Suspense fallback={<PageLoader />}>
               <ProvedorAcoesDoCabecalho destino={destinoAcoes}>
