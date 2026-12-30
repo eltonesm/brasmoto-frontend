@@ -2,7 +2,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { NavLink, matchPath, useLocation } from "react-router";
 import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 
-import { appModules, gruposNavegacao, type GrupoNavegacao, type ModuloApp } from "@/app/routes/modules";
+import { dimensoesSidebar } from "@/app/layouts/dimensoesSidebar";
+import { appModules, gruposNavegacao,type GrupoNavegacao, type ModuloApp } from "@/app/routes/modules";
 import logo from "@/assets/brand/brasmoto-logo-transparente.png";
 import { cn } from "@/shared/utils/utils";
 
@@ -48,14 +49,15 @@ export function Sidebar({
       aria-label="Menu lateral"
       inert={isMobile && !open}
       className={cn(
-        "bg-navigation-gradient fixed inset-y-0 left-0 z-40 flex h-dvh flex-col overflow-hidden text-sidebar-foreground transition-[width,translate] duration-300 ease-in-out motion-reduce:transition-none",
-        isMobile && "w-72 max-w-[85vw]",
+        "bg-navigation-gradient fixed z-40 flex flex-col overflow-hidden text-sidebar-foreground transition-[width,translate] duration-300 ease-in-out motion-reduce:transition-none",
+        isMobile
+          ? "inset-y-0 left-0 w-72 max-w-[85vw]"
+          : ["inset-y-4 left-4 rounded-2xl shadow-lg", dimensoesSidebar[collapsed ? "recolhida" : "expandida"].largura],
         isMobile && !open && "-translate-x-full",
-        !isMobile && (collapsed ? "w-20" : "w-64"),
       )}
     >
       <div className={cn("flex items-start gap-2 p-4", collapsed && "px-3")}>
-        <div className="min-w-0 flex-1 space-y-3">
+        <div className="min-w-0 flex-1">
           <div className="rounded-xl bg-white p-2 shadow-sm">
             {collapsed ? (
               <img
@@ -67,10 +69,6 @@ export function Sidebar({
               <img src={logo} alt="Brasmoto" width={2172} height={724} className="mx-auto h-12 w-auto object-contain" />
             )}
           </div>
-
-          {!collapsed && (
-            <p className="truncate text-center text-xs font-semibold tracking-wide text-sidebar-foreground uppercase">Central de Monitoramento</p>
-          )}
         </div>
 
         {isMobile && (
@@ -182,7 +180,7 @@ interface GrupoMenuProps {
 function GrupoMenu({ grupo, modulos, collapsed, onNavigate }: GrupoMenuProps) {
   const { pathname } = useLocation();
   const listaId = useId();
-  const [aberto, setAberto] = useState(true);
+  const [aberto, setAberto] = useState(false);
   const { label, icon: Icon } = gruposNavegacao[grupo];
   const contemAtivo = modulos.some(({ path }) => matchPath({ path: `/${path}`, end: false }, pathname));
 

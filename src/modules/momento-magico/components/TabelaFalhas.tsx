@@ -36,7 +36,7 @@ const colunas: DataTableColumn<FalhaMomentoMagico>[] = [
   {
     id: "mensagemErro",
     header: "Motivo do Erro",
-    cell: (falha) => falha.mensagemErro ?? "—",
+    cell: (falha) => falha.mensagemErro || "—",
     className: "min-w-64 break-words",
   },
   {
@@ -89,7 +89,7 @@ export function TabelaFalhas({ filtros }: TabelaFalhasProps) {
               <DataTable
                 columns={colunas}
                 data={resultado.content}
-                getRowKey={(falha) => falha.veiculoId}
+                getRowKey={(falha) => falha.chassiId}
                 caption="Chassis com falha no Momento Mágico"
               />
             )}

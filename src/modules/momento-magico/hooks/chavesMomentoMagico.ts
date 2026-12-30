@@ -11,5 +11,7 @@ export const chavesMomentoMagico = {
     [raiz, "indicadores-por-mes", { loja, ano }] as const,
   falhas: (filtros: FiltrosMomentoMagico, pagina: number) =>
     [raiz, "falhas", filtros, pagina] as const,
-  situacaoBot: [raiz, "situacao-bot"] as const,
+  lojas: [raiz, "lojas"] as const,
+  ultimasDatasExecucao: [raiz, "ultimas-datas-execucao"] as const,
+  atividadeBot: [raiz, "atividade-bot"] as const,
 };

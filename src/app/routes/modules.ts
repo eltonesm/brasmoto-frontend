@@ -22,7 +22,6 @@ export const appModules: ModuloApp[] = [
   {
     path: "inicio",
     label: "Início",
-    subtitle: "Central de monitoramento das automações",
     icon: House,
     Component: lazy(() =>
       import("@/modules/inicio/routes").then((module) => ({
@@ -33,7 +32,7 @@ export const appModules: ModuloApp[] = [
   {
     path: "momento-magico",
     label: "Momento Mágico",
-    subtitle: "Central de Operações · Automação da Academia de Vendas",
+    subtitle: "Automação da Academia de Vendas",
     icon: GraduationCap,
     grupo: "bots",
     Component: lazy(() =>

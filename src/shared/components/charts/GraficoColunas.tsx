@@ -31,6 +31,7 @@ export function GraficoColunas({ itens, descricao }: GraficoColunasProps) {
   return (
     <figure aria-label={descricao} className="grid h-full grid-cols-[auto_1fr] grid-rows-[1fr_auto] gap-x-2">
       <div aria-hidden="true" className="relative pt-5">
+        <span className="invisible block h-0 text-[0.625rem] tabular-nums sm:text-xs">{formatarNumero(topo)}</span>
         <div className="relative h-full">
           {escala.map((marca) => (
             <span

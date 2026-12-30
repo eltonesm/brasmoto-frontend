@@ -4,7 +4,8 @@ import { FilterBar, FilterField } from "@/shared/components/filters/FilterBar";
 import { NativeSelect } from "@/shared/components/ui/native-select";
 import { nomeDoMes } from "@/shared/utils/formatadores";
 
-import { lojasMomentoMagico, quantidadeAnosNoFiltro } from "../config";
+import { quantidadeAnosNoFiltro } from "../config";
+import { useLojasMomentoMagico } from "../hooks/useConsultasMomentoMagico";
 import { criarFiltrosIniciais } from "../hooks/useFiltrosMomentoMagico";
 import type { FiltrosMomentoMagico } from "../types/momento-magico";
 
@@ -26,6 +27,7 @@ export function FiltrosPainelMomentoMagico({
 }: FiltrosPainelMomentoMagicoProps) {
   const [selecao, setSelecao] = useState(filtrosAplicados);
   const id = useId();
+  const { data: lojas = [] } = useLojasMomentoMagico();
   const [anos] = useState(listarAnosDoFiltro);
 
   function limpar() {
@@ -49,7 +51,7 @@ export function FiltrosPainelMomentoMagico({
           onChange={(evento) => setSelecao({ ...selecao, loja: evento.target.value || null })}
         >
           <option value="">Todas as lojas</option>
-          {lojasMomentoMagico.map((loja) => (
+          {lojas.map((loja) => (
             <option key={loja} value={loja}>
               {loja}
             </option>

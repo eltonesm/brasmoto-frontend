@@ -7,7 +7,7 @@ import type {
   IndicadoresLojaMomentoMagico,
   IndicadoresMesMomentoMagico,
   IndicadoresMomentoMagico,
-  SituacaoBotMomentoMagico,
+  UltimasDatasExecucao,
 } from "../types/momento-magico";
 
 function parametrosDoFiltro({ loja, ano, mes }: FiltrosMomentoMagico) {
@@ -38,6 +38,16 @@ export async function buscarIndicadoresPorMes(loja: string | null, ano: number, 
   return data;
 }
 
+export async function buscarLojas(signal?: AbortSignal) {
+  const { data } = await http.get<string[]>("/momento-magico/lojas", { signal });
+  return data;
+}
+
+export async function buscarUltimasDatasExecucao(signal?: AbortSignal) {
+  const { data } = await http.get<UltimasDatasExecucao>("/momento-magico/execucoes/ultimas-datas", { signal });
+  return data;
+}
+
 export async function buscarFalhas(
   filtros: FiltrosMomentoMagico,
   pagina: number,
@@ -46,13 +56,6 @@ export async function buscarFalhas(
 ) {
   const { data } = await http.get<Page<FalhaMomentoMagico>>("/momento-magico/falhas", {
     params: { ...parametrosDoFiltro(filtros), page: pagina, size: tamanho },
-    signal,
-  });
-  return data;
-}
-
-export async function buscarSituacaoBot(signal?: AbortSignal) {
-  const { data } = await http.get<SituacaoBotMomentoMagico>("/bots/momento-magico/situacao", {
     signal,
   });
   return data;

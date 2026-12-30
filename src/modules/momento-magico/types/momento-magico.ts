@@ -7,8 +7,6 @@ export interface FiltrosMomentoMagico {
 export interface IndicadoresMomentoMagico {
   total: number;
   concluidos: number;
-  jaRealizados: number;
-  aguardandoVendedor: number;
   pendentes: number;
   emProcessamento: number;
   comErro: number;
@@ -19,12 +17,11 @@ export interface IndicadoresLojaMomentoMagico extends IndicadoresMomentoMagico {
 }
 
 export interface IndicadoresMesMomentoMagico extends IndicadoresMomentoMagico {
-  ano: number;
   mes: number;
 }
 
 export interface FalhaMomentoMagico {
-  veiculoId: string;
+  chassiId: string;
   loja: string | null;
   dataMovimentacao: string | null;
   chassi: string;
@@ -32,42 +29,10 @@ export interface FalhaMomentoMagico {
   dataRegistroErro: string;
 }
 
-export type StatusExecucaoBot = "SOLICITADO" | "EM_PROCESSAMENTO" | "CONCLUIDO" | "ERRO";
-
-export type SituacaoOperacionalBot =
-  | "NAO_CONFIGURADO"
-  | "INDETERMINADA"
-  | "DISPONIVEL"
-  | "OCUPADO"
-  | "INDISPONIVEL";
-
-export interface FalhaComunicacaoBot {
-  dataOcorrencia: string;
-  numeroTentativa: number;
-  mensagem: string;
+export interface UltimasDatasExecucao {
+  ultimoEnvio: string | null;
+  ultimoAceite: string | null;
+  ultimaFinalizacao: string | null;
 }
 
-export interface ExecucaoBot {
-  id: string;
-  tipoBot: string;
-  status: StatusExecucaoBot;
-  dataSolicitacao: string;
-  dataFinalizacao: string | null;
-  quantidadeProcessada: number | null;
-  quantidadeConcluida: number | null;
-  quantidadeErro: number | null;
-  mensagemResultado: string | null;
-  versao: string | null;
-  falhas: FalhaComunicacaoBot[];
-}
-
-export interface SituacaoBotMomentoMagico {
-  situacao: SituacaoOperacionalBot;
-  motivoSituacao: string;
-  urlConfigurada: boolean;
-  agendadorHabilitado: boolean;
-  intervaloAgendador: string;
-  quantidadeMaximaChassis: number;
-  execucaoAtiva: boolean;
-  ultimaExecucao: ExecucaoBot | null;
-}
+export type AtividadeBot = "AGUARDANDO" | "TRABALHANDO";
