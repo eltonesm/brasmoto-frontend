@@ -1,0 +1,64 @@
+name: Deploy Brasmoto Frontend
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publicar frontend na AWS
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar código
+        run: npm run lint
+
+      - name: Gerar build
+        run: npm run build
+        env:
+          VITE_API_BASE_URL: /api
+
+      - name: Configurar credenciais AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Publicar arquivos com hash
+        run: |
+          aws s3 sync dist/assets "s3://${{ vars.AWS_S3_BUCKET }}/assets" \
+            --cache-control "public,max-age=31536000,immutable"
+
+      - name: Publicar index e demais arquivos
+        run: |
+          aws s3 sync dist "s3://${{ vars.AWS_S3_BUCKET }}" \
+            --exclude "assets/*" --cache-control "no-cache" --delete
+
+      - name: Limpar cache CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/*"
