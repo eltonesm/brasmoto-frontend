@@ -1,15 +1,16 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { intervaloAtualizacaoSituacaoBot, tamanhoPaginaFalhas } from "../config";
+import { intervaloAtualizacaoAtividadeBot, tamanhoPaginaFalhas } from "../config";
 import {
   buscarFalhas,
   buscarIndicadores,
   buscarIndicadoresPorLoja,
   buscarIndicadoresPorMes,
-  buscarSituacaoBot,
+  buscarLojas,
+  buscarUltimasDatasExecucao,
 } from "../services/momentoMagicoService";
-import type { FiltrosMomentoMagico, SituacaoBotMomentoMagico } from "../types/momento-magico";
+import type { AtividadeBot, FiltrosMomentoMagico } from "../types/momento-magico";
 import { chavesMomentoMagico } from "./chavesMomentoMagico";
 
 export function useIndicadoresMomentoMagico(filtros: FiltrosMomentoMagico) {
@@ -33,6 +34,22 @@ export function useIndicadoresPorMes(loja: string | null, ano: number) {
   });
 }
 
+export function useLojasMomentoMagico() {
+  return useQuery({
+    queryKey: chavesMomentoMagico.lojas,
+    queryFn: ({ signal }) => buscarLojas(signal),
+  });
+}
+
+export function useUltimasDatasExecucao() {
+  return useQuery({
+    queryKey: chavesMomentoMagico.ultimasDatasExecucao,
+    queryFn: ({ signal }) => buscarUltimasDatasExecucao(signal),
+    refetchInterval: intervaloAtualizacaoAtividadeBot,
+    refetchIntervalInBackground: true,
+  });
+}
+
 export function useFalhasMomentoMagico(filtros: FiltrosMomentoMagico, pagina: number) {
   return useQuery({
     queryKey: chavesMomentoMagico.falhas(filtros, pagina),
@@ -41,39 +58,35 @@ export function useFalhasMomentoMagico(filtros: FiltrosMomentoMagico, pagina: nu
   });
 }
 
-export function useSituacaoBotMomentoMagico() {
+export function useAtividadeBotMomentoMagico() {
   const queryClient = useQueryClient();
+  const [filtros] = useState(() => ({ loja: null, ano: new Date().getFullYear(), mes: null }));
   const consulta = useQuery({
-    queryKey: chavesMomentoMagico.situacaoBot,
-    queryFn: ({ signal }) => buscarSituacaoBot(signal),
-    refetchInterval: intervaloAtualizacaoSituacaoBot,
+    queryKey: chavesMomentoMagico.atividadeBot,
+    queryFn: ({ signal }) => buscarIndicadores(filtros, signal),
+    refetchInterval: intervaloAtualizacaoAtividadeBot,
     refetchIntervalInBackground: true,
   });
-  const marcaUltimaExecucao = marcarUltimaExecucao(consulta.data);
-  const marcaAnterior = useRef<string | null | undefined>(undefined);
+  const marcaDosIndicadores = consulta.data ? JSON.stringify(consulta.data) : undefined;
+  const marcaAnterior = useRef<string | undefined>(undefined);
 
   useEffect(() => {
-    if (marcaUltimaExecucao === undefined || marcaAnterior.current === marcaUltimaExecucao) {
+    if (marcaDosIndicadores === undefined || marcaAnterior.current === marcaDosIndicadores) {
       return;
     }
     const jaCarregado = marcaAnterior.current !== undefined;
-    marcaAnterior.current = marcaUltimaExecucao;
+    marcaAnterior.current = marcaDosIndicadores;
     if (!jaCarregado) {
       return;
     }
     void queryClient.invalidateQueries({
       queryKey: chavesMomentoMagico.todas,
-      predicate: (query) => query.queryKey[1] !== chavesMomentoMagico.situacaoBot[1],
+      predicate: (query) => query.queryKey[1] !== chavesMomentoMagico.atividadeBot[1],
     });
-  }, [marcaUltimaExecucao, queryClient]);
+  }, [marcaDosIndicadores, queryClient]);
 
-  return consulta;
-}
+  const atividade: AtividadeBot | undefined =
+    consulta.data && (consulta.data.emProcessamento > 0 ? "TRABALHANDO" : "AGUARDANDO");
 
-function marcarUltimaExecucao(situacao: SituacaoBotMomentoMagico | undefined): string | null | undefined {
-  if (situacao === undefined) {
-    return undefined;
-  }
-  const execucao = situacao.ultimaExecucao;
-  return execucao ? `${execucao.id}-${execucao.status}-${execucao.dataFinalizacao ?? ""}` : null;
+  return { ...consulta, atividade };
 }

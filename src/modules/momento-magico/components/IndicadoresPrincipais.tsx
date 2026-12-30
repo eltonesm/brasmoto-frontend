@@ -44,21 +44,21 @@ export function IndicadoresPrincipais({ filtros }: IndicadoresPrincipaisProps) {
           <StatCard
             title="Concluídos"
             value={indicadores.concluidos}
-            description={`Já realizados anteriormente: ${formatarNumero(indicadores.jaRealizados)}`}
+            description="Finalizados pelo bot"
             icon={CircleCheck}
             variant="success"
           />
           <StatCard
             title="Pendentes"
             value={indicadores.pendentes}
-            description={`Em processamento: ${formatarNumero(indicadores.emProcessamento)} · Aguardando vendedor: ${formatarNumero(indicadores.aguardandoVendedor)}`}
+            description={`Em processamento: ${formatarNumero(indicadores.emProcessamento)}`}
             icon={Clock}
             variant="warning"
           />
           <StatCard
             title="Com Erro"
             value={indicadores.comErro}
-            description="Erro registrado pelo bot"
+            description="Chassis com status de erro"
             icon={TriangleAlert}
             variant="error"
           />

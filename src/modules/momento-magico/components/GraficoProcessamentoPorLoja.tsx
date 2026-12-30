@@ -4,10 +4,9 @@ import { GraficoBarrasHorizontais } from "@/shared/components/charts/GraficoBarr
 import { EstadoConsulta } from "@/shared/components/common/EstadoConsulta";
 import { ChartCard } from "@/shared/components/dashboard/ChartCard";
 
-import { lojasMomentoMagico } from "../config";
 import { useIndicadoresPorLoja } from "../hooks/useConsultasMomentoMagico";
 import type { FiltrosMomentoMagico } from "../types/momento-magico";
-import { descreverPeriodo } from "../utils/rotulos";
+import { descreverPeriodo, rotuloLoja } from "../utils/rotulos";
 
 interface GraficoProcessamentoPorLojaProps {
   filtros: FiltrosMomentoMagico;
@@ -15,17 +14,11 @@ interface GraficoProcessamentoPorLojaProps {
 
 export function GraficoProcessamentoPorLoja({ filtros }: GraficoProcessamentoPorLojaProps) {
   const consulta = useIndicadoresPorLoja(filtros.ano, filtros.mes);
-  const indicadoresPorLoja = new Map(
-    (consulta.data ?? []).map((indicadores) => [indicadores.loja, indicadores]),
-  );
-  const itens = lojasMomentoMagico.map((loja) => {
-    const indicadores = indicadoresPorLoja.get(loja);
-    return {
-      chave: loja,
-      rotulo: loja,
-      valor: indicadores?.concluidos ?? 0,
-    };
-  });
+  const itens = (consulta.data ?? []).map(({ loja, concluidos }) => ({
+    chave: rotuloLoja(loja),
+    rotulo: rotuloLoja(loja),
+    valor: concluidos,
+  }));
   const periodo = descreverPeriodo(filtros);
 
   return (
@@ -36,7 +29,7 @@ export function GraficoProcessamentoPorLoja({ filtros }: GraficoProcessamentoPor
     >
       <EstadoConsulta
         consulta={consulta}
-        vazio={false}
+        vazio={itens.length === 0}
         rotuloCarregamento="Carregando lojas..."
         tituloErro="Não foi possível carregar o processamento por loja"
       >
