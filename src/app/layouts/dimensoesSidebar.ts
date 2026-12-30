@@ -1,5 +1,5 @@
-/** O recuo do conteúdo é a largura da barra + a folga da borda (1rem). */
-export const dimensoesSidebar = {
-  expandida: { largura: "w-64", recuoConteudo: "pl-68" },
-  recolhida: { largura: "w-20", recuoConteudo: "pl-24" },
+/** A barra lateral e a área da marca, acima dela, usam a mesma largura. */
+export const larguraSidebar = {
+  expandida: "w-64",
+  recolhida: "w-20",
 } as const;

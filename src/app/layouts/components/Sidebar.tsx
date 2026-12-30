@@ -2,9 +2,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import { NavLink, matchPath, useLocation } from "react-router";
 import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 
-import { dimensoesSidebar } from "@/app/layouts/dimensoesSidebar";
+import { Marca } from "@/app/layouts/components/Marca";
+import { larguraSidebar } from "@/app/layouts/dimensoesSidebar";
 import { appModules, gruposNavegacao,type GrupoNavegacao, type ModuloApp } from "@/app/routes/modules";
-import logo from "@/assets/brand/brasmoto-logo-transparente.png";
 import { cn } from "@/shared/utils/utils";
 
 interface SidebarProps {
@@ -49,47 +49,31 @@ export function Sidebar({
       aria-label="Menu lateral"
       inert={isMobile && !open}
       className={cn(
-        "bg-navigation-gradient fixed z-40 flex flex-col overflow-hidden text-sidebar-foreground transition-[width,translate] duration-300 ease-in-out motion-reduce:transition-none",
+        "bg-navigation-gradient flex flex-col overflow-hidden text-sidebar-foreground transition-[width,translate] duration-300 ease-in-out motion-reduce:transition-none",
         isMobile
-          ? "inset-y-0 left-0 w-72 max-w-[85vw]"
-          : ["inset-y-4 left-4 rounded-2xl shadow-lg", dimensoesSidebar[collapsed ? "recolhida" : "expandida"].largura],
+          ? "fixed inset-y-0 left-0 z-40 w-72 max-w-[85vw]"
+          : ["relative shrink-0 rounded-2xl shadow-lg", larguraSidebar[collapsed ? "recolhida" : "expandida"]],
         isMobile && !open && "-translate-x-full",
       )}
     >
-      <div className={cn("flex items-start gap-2 p-4", collapsed && "px-3")}>
-        <div className="min-w-0 flex-1">
-          <div className="rounded-xl bg-white p-2 shadow-sm">
-            {collapsed ? (
-              <img
-                src={`${import.meta.env.BASE_URL}brasmoto-icon.svg`}
-                alt="Brasmoto"
-                className="mx-auto w-10"
-              />
-            ) : (
-              <img src={logo} alt="Brasmoto" width={2172} height={724} className="mx-auto h-12 w-auto object-contain" />
-            )}
-          </div>
-        </div>
-
-        {isMobile && (
+      {isMobile && (
+        <div className="flex items-start gap-2 p-4">
+          <Marca compacta={false} className="min-w-0 flex-1" />
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="Fechar menu"
-            className={cn(
-              "rounded-md p-2 transition-colors hover:bg-sidebar-accent",
-              focusRing,
-            )}
+            className={cn("rounded-md p-2 transition-colors hover:bg-sidebar-accent", focusRing)}
           >
             <X className="size-5" aria-hidden="true" />
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       <nav
         aria-label="Navegação principal"
-        className="relative z-10 flex-1 space-y-1 overflow-y-auto px-3 py-2"
+        className={cn("relative z-10 flex-1 space-y-1 overflow-y-auto px-3 py-2", !isMobile && "pt-4")}
       >
         {modulosSemGrupo.map((modulo) => (
           <LinkModulo key={modulo.path} modulo={modulo} collapsed={collapsed} onNavigate={onNavigate} />
